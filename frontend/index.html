@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compteur</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="carte">
+    <h1>Compteur</h1>
+
+    <p id="valeur" class="valeur" aria-live="polite">–</p>
+
+    <div class="actions">
+      <button id="plus" type="button">+1</button>
+      <button id="raz" type="button" class="secondaire">Remettre à zéro</button>
+    </div>
+
+    <p id="message" class="message" role="status"></p>
+
+    <dl class="instances">
+      <div>
+        <dt>Front-end (Nginx)</dt>
+        <dd id="frontend">–</dd>
+      </div>
+      <div>
+        <dt>Back-end (Flask)</dt>
+        <dd id="backend">–</dd>
+      </div>
+    </dl>
+
+    <p class="note">La valeur est relue toutes les 2 secondes.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

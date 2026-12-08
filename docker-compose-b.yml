@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  backend-a:
+    build: ./backend
+    networks:
+      net-a:
+        aliases: [backend]
+    restart: unless-stopped
+
+  frontend-a:
+    build: ./frontend
+    ports: ["8091:80"]
+    depends_on: [backend-a]
+    networks: [net-a]
+    restart: unless-stopped
+
+  backend-b:
+    build: ./backend
+    networks:
+      net-b:
+        aliases: [backend]
+    restart: unless-stopped
+
+  frontend-b:
+    build: ./frontend
+    ports: ["8092:80"]
+    depends_on: [backend-b]
+    networks: [net-b]
+    restart: unless-stopped
+
+networks:
+  net-a:
+  net-b:

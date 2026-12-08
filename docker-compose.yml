@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+
+  frontend-1:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  frontend-2:
+    build: ./frontend
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  frontend-3:
+    build: ./frontend
+    ports:
+      - "8083:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
